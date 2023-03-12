@@ -49,9 +49,10 @@ development that help teams to deliver high-quality software applications more q
 
 ### Content
 
-1. [Intro to Jenkins](./docs/Install-Configure-Jenkins.md)
-2. [Configure Worker Setting](./docs/Configure-Node.md)
+1. [Intro to Jenkins](./docs/config/Install-Configure-Jenkins.md)
+2. [Configure Worker Setting](./docs/config/Configure-Master.md)
 3. [Job type](./docs/jobs/Job-Type.md)
 4. [Pipelines Types](./docs/jobs/Pipelines.md)
-5. [Jenkins CLI](./docs/jobs/Jenkins_Cli.md)
-6. [Jenkins Script Console](./docs/jobs/Script_Console.md)
+4. [Pipelines Types](./docs/config/Configure-Jnlp.md)
+9. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)
+10. [Jenkins Script Console](./docs/script-cli/Script_Console.md)

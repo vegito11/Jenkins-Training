@@ -47,7 +47,7 @@ $ ssh-keygen -t rsa -b 4096 -C "myworker_gitkey"
 
 2. Go to Gihub > Settings > SSH and GPG Keys > New SSH Keys
 
-    ![Adding Public Key to github](../images/0.1_git_public_key.png?raw=true)
+    ![Adding Public Key to github](../../images/0.1_git_public_key.png?raw=true)
 
 ```bash
 # 3) Copy the public key in the Github 
@@ -64,7 +64,7 @@ $ ssh -i ~/.ssh/id_git -T git@github.com
     3) Copy your private Key  
 
 
-    ![Store Private SSH Key in Jenkins Cred](../images/0.2_jenkins_secret.png?raw=true)
+    ![Store Private SSH Key in Jenkins Cred](../../images/0.2_jenkins_secret.png?raw=true)
 
 	```bash
 	## !! Make sure you did not share/store/post it on any public form
