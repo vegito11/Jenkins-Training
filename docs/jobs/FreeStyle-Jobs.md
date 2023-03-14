@@ -27,7 +27,7 @@
     This section allows you to configure where the job should retrieve its source code from.   
     You can choose from a variety of options, such as Git or SVN.
 
-### 2) [Build Triggers](#build-triggers:):   
+### 2) [Build Triggers](#2-build-triggers):   
 
 
     This section allows you to configure what should trigger the job to build. You can choose from options such as polling for changes, or triggering the build when changes are pushed to a specific branch.
@@ -52,13 +52,21 @@
 
 ----
 
-# Build Triggers: 
+## Build Triggers: 
 
 - Build triggers are mechanisms that initiate a build process automatically whenever specific events occur.  
 
 - These triggers can help automate software development workflows and reduce manual effort  
 
+1. Remote Trigger:
 
+   ```bash
+   API_TOKEN="XXXXX"
+   JENKINS_URL="http://13.234.29.193:8080/job/test1/"
+   $ curl -X POST -u techadmin:$API_TOKEN $JENKINS_URL/job/test1/build?token=mytoken
+   
+   $ curl -X POST -u techadmin:$API_TOKEN $JENKINS_URL/job/test1/buildWithParameters?token=mytoken&?VAR1=10&DB_USER=omkar
+   ```
 
 1. Manual triggers: 
 
@@ -69,6 +77,8 @@
 
     - Time-based triggers initiate the build process at specific intervals, such as daily or weekly  
     - This trigger type is useful for ensuring that code is built regularly and up-to-date.
+
+       ``` * * * * *  ``` Trigger job after every one minute
 
 1. Source code triggers: 
 

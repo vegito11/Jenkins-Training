@@ -24,6 +24,7 @@
 
 1. 50000 (or 30560 here) port should be open on Slaves and Jenkins Master for connection
 
+-----  
 
 ## On Slave Node Terminal
      
@@ -45,6 +46,7 @@
 3. Start the JNLP agent on the slave machine using the following command: 
 
    ```bash
+    $ JENKINS_MASTER_URL=172.31.12.50:8080
     $ WORKER_NAME="Worker1"
     $ SECRET_TOKEN="f94ecd147c2d2a02378d3e64cdc23b838a9e0347330e4ad94557aaf71b833217"
     $ java -jar agent.jar -jnlpUrl http://${JENKINS_MASTER_URL}/computer/${WORKER_NAME}/slave-agent.jnlp -secret ${SECRET_TOKEN}
@@ -57,13 +59,16 @@
    ```
 
 -----
+-----
 
 
 ### Automatically connect to the Jenkins master after a reboot.
 
 1. Create a file called jenkins-slave.service in the /etc/systemd/system/ directory:
 
-    ` $ sudo nano /etc/systemd/system/jenkins-slave.service `
+    ` $ sudo vi /etc/systemd/system/jenkins-slave.service `  
+    
+    ` $ touch /etc/default/jenkins-slave `
    
     ```bash
     [Unit]
@@ -72,14 +77,30 @@
 
     [Service]
     EnvironmentFile=/etc/default/jenkins-slave
-    ExecStart=/usr/bin/java -jar /path/to/agent.jar -jnlpUrl JENKINS_MASTER_URL/computer/NODE_NAME/slave-agent.jnlp -secret SECRET_KEY
+    Environment=JENKINS_MASTER_URL=172.31.12.50:8080
+    Environment=WORKER_NAME="Worker1"
+    Environment=SECRET_TOKEN="f94ecd147c2d2a02378d3e64cdc23b838a9e0347330e4ad94557aaf71b833217"
+    Environment=AGENT_PATH="/opt/jworker/agent.jar"
+    ExecStart=/usr/bin/java -jar $AGENT_PATH -jnlpUrl "http://${JENKINS_MASTER_URL}/computer/${WORKER_NAME}/slave-agent.jnlp" -secret $SECRET_TOKEN
 
     [Install]
     WantedBy=multi-user.target
     ```  
     
 
-2. Replace **JENKINS_MASTER_URL , NODE_NAME , SECRET_KEY** values with appropriate values
+2. Replace **JENKINS_MASTER_URL , NODE_NAME , SECRET_KEY** values with appropriate values. Also replace path of agent.jar location with correct path
+
+3. If you want you can also store this variable in **/etc/default/jenkins-slave** file
+
+    ```bash
+    # sudo nano /etc/default/jenkins-slave
+    JENKINS_MASTER_URL=172.31.12.50:8080
+    WORKER_NAME="Worker1"
+    SECRET_TOKEN="f94ecd147c2d2a02378d3e64cdc23b838a9e0347330e4ad94557aaf71b833217"
+    AGENT_PATH=/opt/jworker/agent.jar
+
+    ```
+
 
 3. Reload the systemd daemon:
 
@@ -94,3 +115,31 @@
     $ sudo systemctl start jenkins-slave.service
     $ sudo systemctl status jenkins-slave.service
     ```
+
+------
+
+### Worker User
+
+1) By default it will run as same permission of the user who run the agent.jar .  
+   Like if  user with name john has ran the command. it will run all jobs with permission of john.
+
+2) If you Ran the command using root user or sudo then it will run all jobs with permission of root.
+
+3) If you have set-up the system service and haven't specified user the it will ran as root (if ran as sudo)
+
+4) You can modify it by specifying the User in `/etc/systemd/system/jenkins-slave.service`
+   
+   ```bash  
+   [Service]
+   User=devops
+   ....
+   ...
+   ```
+
+   Restart the service after updating the .service file  .
+
+   ```bash
+   $ sudo systemctl daemon-reload
+   $ sudo systemctl start jenkins-slave.service
+   $ sudo systemctl status jenkins-slave.service
+   ```

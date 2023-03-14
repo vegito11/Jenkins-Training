@@ -49,10 +49,28 @@ development that help teams to deliver high-quality software applications more q
 
 ### Content
 
-1. [Intro to Jenkins](./docs/config/Install-Configure-Jenkins.md)
-2. [Configure Worker Setting](./docs/config/Configure-Master.md)
-3. [Job type](./docs/jobs/Job-Type.md)
-4. [Pipelines Types](./docs/jobs/Pipelines.md)
-4. [Pipelines Types](./docs/config/Configure-Jnlp.md)
-9. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)
-10. [Jenkins Script Console](./docs/script-cli/Script_Console.md)
+1. [Intro to Jenkins](./docs/config/Install-Configure-Jenkins.md)  
+
+2. [Configure Master Setting](./docs/config/Configure-Master.md)  
+
+3. [Job types](./docs/jobs/Job-Type.md)  
+    
+    - [FreeStyle Job](./docs/jobs/FreeStyle-Jobs.md)  
+
+4. [Pipelines Types](./docs/jobs/Pipelines.md)  
+   
+   - [Declarative Pipeline](./docs/jobs/Pipelines.md#1-declarative-pipeline)
+   - [Scripted Pipeline](./docs/jobs/Pipelines.md#2-scripted-pipeline)  
+
+5. [Jenkins Slave Types](./docs/config/Jenkins-Slave.md)  
+
+   - [Add slave using Jnlp](./docs/config/Configure-Jnlp.md)  
+   - [Add slave using SSH](./docs/config/Configure-SSH-Slave.md)  
+
+6. Declarative Examples
+   - [agent](./docs/declarative-examples/agent.md)  
+
+9. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
+
+10. [Jenkins Script Console](./docs/script-cli/Script_Console.md)  
+
