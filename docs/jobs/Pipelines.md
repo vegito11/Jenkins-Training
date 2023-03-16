@@ -49,29 +49,29 @@
 3. One more simple example of declarative pipeline
 
    ```groovy
-        pipeline {
-            agent any 
-            environment {
-                name1 = "vegito"
-                name2 = "Hunt"
-            }
-            stages
+    pipeline {
+        agent any 
+        environment {
+            name1 = "vegito"
+            name2 = "Hunt"
+        }
+        stages
+        {
+            stage("Build")
             {
-                stage("Build")
-                {
-                    steps {
-                        echo "name 1 ${name1}"
-                        echo "name 2 ${name2}"
-                    }
-                }
-                stage("test"){			
-                    steps {
-                        echo "name 1 ${name1}"
-                        echo "name 2 ${name2}"
-                    }
+                steps {
+                    echo "name 1 ${name1}"
+                    echo "name 2 ${name2}"
                 }
             }
-    	}
+            stage("test"){			
+                steps {
+                    echo "name 1 ${name1}"
+                    echo "name 2 ${name2}"
+                }
+            }
+        }
+    }
    ```
 
 ------------

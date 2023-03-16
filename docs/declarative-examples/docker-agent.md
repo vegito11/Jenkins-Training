@@ -137,3 +137,36 @@
 
 
 ---
+
+### Dockerfile dir, filename :  
+
+
+> When git repo is checkout we will search for dockerfile in my_doker_file_dir.  
+  using this dockerfile we will create container and run steps like cat /etc/os-release
+
+   ```bash
+   pipeline{
+		agent none
+		stages{
+			stage("checkout"){
+				agent any
+				steps{
+					# Write repo checkout code like checkput scm or clone 
+				}
+			}
+			stage("dockerfile"){
+				agent {
+					dockerfile{
+						dir "my_doker_file_dir"
+                        additionalBuildArgs '--tag my_img:2.0'
+                        filename "my_cust_dockerfile_name" 
+					} 
+				}
+				steps{
+					sh "cat /etc/os-release"
+				}
+			}
+
+		}
+	}
+   ```

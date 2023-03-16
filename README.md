@@ -67,10 +67,24 @@ development that help teams to deliver high-quality software applications more q
    - [Add slave using Jnlp](./docs/config/Configure-Jnlp.md)  
    - [Add slave using SSH](./docs/config/Configure-SSH-Slave.md)  
 
-6. Declarative Examples
+6. [Declarative Examples](.docs/declarative-examples)  
+
    - [agent](./docs/declarative-examples/agent.md)  
+   - [environment](./docs/declarative-examples/environment.md)  
+   - [failfast](./docs/declarative-examples/failfast.md)  
+   - [parallel](./docs/declarative-examples/parallel.md)  
+   - [retry](./docs/declarative-examples/retry.md)  
+   - [script](./docs/declarative-examples/script.md)  
+   - [tools](./docs/declarative-examples/tools.md)  
+   - [when](./docs/declarative-examples/when.md)  
+   - [input , approve](./docs/declarative-examples/input.md)  
 
 9. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
 
 10. [Jenkins Script Console](./docs/script-cli/Script_Console.md)  
 
+
+### References :
+
+1. [Steps](https://jenkins.io/doc/pipeline/steps/workflow-basic-steps)
+2. [Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
