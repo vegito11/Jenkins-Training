@@ -1,3 +1,7 @@
+<details>
+<summary> CICD Theory  </summary>  
+
+
 ## CICD
 
 Continuous Integration (CI) and Continuous Delivery (CD) are two essential practices in software   
@@ -46,6 +50,7 @@ development that help teams to deliver high-quality software applications more q
 
 ---------------------------------
 
+</details>
 
 ### Content
 
@@ -66,6 +71,7 @@ development that help teams to deliver high-quality software applications more q
 
    - [Add slave using Jnlp](./docs/config/Configure-Jnlp.md)  
    - [Add slave using SSH](./docs/config/Configure-SSH-Slave.md)  
+   - [Docker Slave](./docs/config/docker-agent.md)  
 
 6. [Declarative Examples](.docs/declarative-examples)  
 
@@ -78,10 +84,60 @@ development that help teams to deliver high-quality software applications more q
    - [tools](./docs/declarative-examples/tools.md)  
    - [when](./docs/declarative-examples/when.md)  
    - [input , approve](./docs/declarative-examples/input.md)  
+   - [Post ](./docs/declarative-examples/post.md)  
+   - [Options ](./docs/declarative-examples/options.md)  
+   - <details>
+      <summary><a href="./docs/declarative-examples/parameters.md">Parameters</a></summary>  
 
-9. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
+      - [string](./docs/declarative-examples/parameters.md#string)  
+      - [text](./docs/declarative-examples/parameters.md#text)
+      - [boolean](./docs/declarative-examples/parameters.md#boolean)
+      - [choice](./docs/declarative-examples/parameters.md#choice)
+      - [password](./docs/declarative-examples/parameters.md#password)
+      - [file](./docs/declarative-examples/parameters.md#file)
+      - [run](./docs/declarative-examples/parameters.md#run)
+      - [stringArray](./docs/declarative-examples/parameters.md#stringArray)
+      - [passwordArray](./docs/declarative-examples/parameters.md#passwordArray)
+      - [booleanArray](./docs/declarative-examples/parameters.md#booleanArray)
+      - [choiceArray ](./docs/declarative-examples/parameters.md#choiceArray)
+   </details>  
 
-10. [Jenkins Script Console](./docs/script-cli/Script_Console.md)  
+   - [Triggers ](./docs/declarative-examples/triggers.md)  
+
+7. [Scripted Pipeline Examples](.docs/scripted-examples)  
+
+   - [node](./docs/scripted-examples/node.md)  
+   - [environment](./docs/scripted-examples/environment.md)  
+   - [failfast Trick ](./docs/scripted-examples/failfast.md)  
+   - [parallel](./docs/scripted-examples/parallel.md)  
+   - [retry](./docs/scripted-examples/retry.md)  
+   - [tools](./docs/scripted-examples/tools.md)  
+   - [input , approve](./docs/scripted-examples/input.md)  
+   - [Post ](./docs/scripted-examples/post.md)  
+   - [Properties ](./docs/scripted-examples/properties.md)  
+   - <details>
+      <summary><a href="./docs/scripted-examples/parameters.md">Parameters </a> </summary>  
+
+      - [string](./docs/scripted-examples/parameters.md#string)
+      - [text](./docs/scripted-examples/parameters.md#text)
+      - [boolean](./docs/scripted-examples/parameters.md#boolean)
+      - [choice](./docs/scripted-examples/parameters.md#choice)
+      - [password](./docs/scripted-examples/parameters.md#password)
+      - [file](./docs/scripted-examples/parameters.md#file)
+      - [run](./docs/scripted-examples/parameters.md#run)
+      - [stringArray](./docs/scripted-examples/parameters.md#stringArray)
+      - [passwordArray](./docs/scripted-examples/parameters.md#passwordArray)
+      - [booleanArray](./docs/scripted-examples/parameters.md#booleanArray)
+      - [choiceArray ](./docs/scripted-examples/parameters.md#choiceArray)
+   </details>
+
+   - [Triggers ](./docs/declarative-examples/triggers.md)  
+
+8. 
+
+10. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
+
+11. [Jenkins Script Console](./docs/script-cli/Script_Console.md)  
 
 
 ### References :
