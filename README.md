@@ -133,11 +133,17 @@ development that help teams to deliver high-quality software applications more q
 
    - [Triggers ](./docs/declarative-examples/triggers.md)  
 
-8. 
+8. [Credentials](./docs//credentials/)
+   
+   - [withCredentials](./docs//credentials/withCredentials.md)
+
+9. [Git Pipelines/ Multibranch Pipelines](./docs/git-pipelines/)
 
 10. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
 
 11. [Jenkins Script Console](./docs/script-cli/Script_Console.md)  
+
+12. Additional Plugin
 
 
 ### References :
