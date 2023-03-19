@@ -16,7 +16,7 @@
 
 1. we can specify the global environment variables 
 
-![Configure Global Env Variables](../../images/0.3_global_env.png?raw=true)  
+![Configure Global Env Variables](../../images/git-pipeline/0.3_global_env.png?raw=true)  
 
 
 2. We can also specify the Tool location like sonarqube, maven etc

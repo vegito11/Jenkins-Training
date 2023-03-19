@@ -136,8 +136,14 @@ development that help teams to deliver high-quality software applications more q
 8. [Credentials](./docs//credentials/)
    
    - [withCredentials](./docs//credentials/withCredentials.md)
+   - [AwsCredentials](./docs//credentials/AwsCredentials.md)
 
 9. [Git Pipelines/ Multibranch Pipelines](./docs/git-pipelines/)
+
+   - [Docker Image Build Pipelines](./docs/git-pipelines/image-build.md)
+   - [Jenkinsfile SCM](./docs/git-pipelines/scm-pipeline.md)
+   - [Webhook Trigger](./docs/git-pipelines/webhook-trigger.md)
+   - [MultiBranch Pipeline](./docs/git-pipelines/multibranch-pipeline.md)
 
 10. [Jenkins CLI](./docs/script-cli/Jenkins_Cli.md)  
 
