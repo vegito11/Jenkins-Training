@@ -54,15 +54,5 @@
     This trigger starts a build when an upstream project (i.e., a project that the current project depends on) is built successfully. 
    
   ```groovy
-   properties([
-		pipelineTriggers([
-      triggers: [
-        {
-          $class: 'jenkins.triggers.ReverseBuildTrigger',
-          upstreamProjects: 'CI_UPSTR_JOB_2, CI_UPSTR_JOB_1',
-          threshould: hudson.model.Result.SUCCESS
-        }
-      ]
-    ]),
-  ])
-   ```
+  triggers { upstream(upstreamProjects: 'pipelineA', threshold: hudson.model.Result.SUCCESS) }
+  ```
