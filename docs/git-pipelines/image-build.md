@@ -61,6 +61,11 @@
                 docker run -d -p ${HOST_PORT}:${APP_PORT} --name ${IMAGE_NAME} vegito/${IMAGE_NAME}:${commitHash}
             """        
         }
+
+        stage("Trigger Deployment Job"){
+           // build job: 'docker-deployment', parameters: [string(name: 'APP_NAME', value: IMAGE_NAME), string(name: 'IMAGE_TAG', value: commitHash )]
+        }
+
     }
    ```
 
@@ -73,3 +78,32 @@
 - Worker user should have access docker without sudo.
 
 - If we are exposing HOST_PORT (here 30080) we should expose this port from firewall/security group.
+
+
+4. Deployment Job:
+
+   ```groovy
+    env.HOST_PORT = "30080"
+    env.APP_PORT = "8080"
+
+    node("ci"){
+        properties([
+            parameters([
+
+            string(name: 'IMAGE_TAG', defaultValue: 'latest', description: 'docker image tag to be deployed'),
+            choice(name: 'APP_NAME', choices: ['nodeapp', 'flaskapp',], description: 'application to be deployed'),
+            ])
+        ])
+
+        cleanWs()
+
+        stage("Deploy App"){
+        
+        sh """
+            docker stop ${APP_NAME} || true
+            docker rm -f ${APP_NAME} || true
+            docker run -d -p ${HOST_PORT}:${APP_PORT} --name ${APP_NAME} vegito/${APP_NAME}:${IMAGE_TAG}
+        """        
+        }
+    }
+   ```
