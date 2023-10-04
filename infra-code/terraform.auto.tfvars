@@ -33,7 +33,7 @@ jenkins_additional_ingress = []
 # curl -f -s -# https://ip-ranges.amazonaws.com/ip-ranges.json | jq -r '.prefixes[] | select(.service == "EC2_INSTANCE_CONNECT" and .region == "ap-south-1") | .ip_prefix'
 jenkins_ingress_cidrs = {
   ssh_port = [
-    "XX.XX.xx.xx/32",   # set to your IP 
+    "103.159.152.104/32",   # set to your IP 
     "172.20.0.0/16",
   ]
   jenkins_port = [
