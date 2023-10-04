@@ -8,7 +8,9 @@
 
     - [Branching strategies ](./docs/intro/Branching-Strategy.md)
 
-2. [Intro to Jenkins](./docs/config/Install-Configure-Jenkins.md)  
+2. [What is jenkins](./docs/intro/What-is-Jenkins.md)
+    
+    - [Install Jenkins](./docs/config/Install-Configure-Jenkins.md)  
 
     - [Configure Master Setting](./docs/config/Configure-Master.md)  
 
