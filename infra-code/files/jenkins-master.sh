@@ -27,9 +27,9 @@ echo "sudo cat /var/lib/jenkins/secrets/initialAdminPassword"
 
 ### Install Ansible
 
-sudo apt install software-properties-common  
-sudo apt-add-repository ppa:ansible/ansible  
-sudo apt update  
-sudo apt install ansible -y
+# sudo apt install software-properties-common  
+# sudo apt-add-repository ppa:ansible/ansible  
+# sudo apt update  
+# sudo apt install ansible -y
 
 # cat /var/log/cloud-init-output.log

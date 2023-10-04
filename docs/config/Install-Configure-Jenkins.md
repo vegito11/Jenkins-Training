@@ -1,7 +1,20 @@
-## Jenkins Installtion: 
-  
-  https://www.jenkins.io/doc/book/installing/
+## Jenkins Installtion: [Jenkins Doc Link](https://www.jenkins.io/doc/book/installing/)
 	
+1. Create two servers one for jenkins master and one for jenkins worker
+   
+   Make sure you have update the CIDR block, IPs, SSH Key pair according to your need [terraform.auto.tfvars](../../infra-code/terraform.auto.tfvars) .
+
+
+   ```bash
+   cd infra-code
+   terraform init
+   terraform plan
+   terraform apply
+   ```
+   ```bash
+   ssh -i ~/Downloads/testing.pem ubuntu@JENKINS_IP
+   ```
+
 1. Install Java	
 
      ```bash
@@ -15,13 +28,26 @@
 2. Install Jenkins
 
    ```bash
-   $ curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo tee \
-     /usr/share/keyrings/jenkins-keyring.asc > /dev/null
-   $ echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
-     https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
-     /etc/apt/sources.list.d/jenkins.list > /dev/null
-   $ sudo apt-get update -y
-   $ sudo apt-get install jenkins -y
+   # Add Jenkins repository key
+   curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+   /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+   # Add Jenkins repository to sources list
+   echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+   /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+   # Update package index again to include Jenkins repository
+   sudo apt update
+   sudo apt install -y jenkins
+
+   # Start and Enable Jenkins service
+   sudo systemctl start jenkins
+   sudo systemctl enable jenkins
+
+   # Print Jenkins initial admin password (you'll need this to set up Jenkins)
+   echo "Jenkins initial admin password:"
+   echo "sudo cat /var/lib/jenkins/secrets/initialAdminPassword"
    ```
 
 -------------
@@ -33,10 +59,10 @@
       ```bash
       
       # 1) Install if not already available
-      $ sudo apt-get install openssh-server -y
+      sudo apt-get install openssh-server -y
       
       # 2) Create new SSH Key - by default it will create at ~/.ssh/id_rsa 
-      $ ssh-keygen -t rsa -b 4096 -C "myworker_gitkey"
+      ssh-keygen -t rsa -b 4096 -C "myworker_gitkey"
         > Generating public/private rsa key pair.
         > Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): /home/      ubuntu/.ssh/id_git
        ....
@@ -51,10 +77,10 @@
 
        ```bash
        # 3) Copy the public key in the Github 
-       $ cat /home/ubuntu/.ssh/id_git.pub
+       cat /home/ubuntu/.ssh/id_git.pub
        
        # 4) Check if Github connection is working
-       $ ssh -i ~/.ssh/id_git -T git@github.com
+       ssh -i ~/.ssh/id_git -T git@github.com
        
        ```
 
@@ -75,11 +101,11 @@
 4. UnInstall Jenkins 
 
      ```bash
-     $ sudo apt-get remove jenkins -y
+     sudo apt-get remove jenkins -y
      # $ sudo apt-get purge --auto-remove jenkins -y
-     $ sudo apt-get purge jenkins -y
+     sudo apt-get purge jenkins -y
      
      ## !!! Remove with caution
-     $ rm -rf /var/lib/jenkins
+     rm -rf /var/lib/jenkins
      ```
 
